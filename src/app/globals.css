@@ -7,9 +7,13 @@
   --accent-color: #3b82f6;
   /* Modern Blue */
   --accent-hover: #2563eb;
-  --card-bg: rgba(255, 255, 255, 0.03);
+  --card-bg: rgba(255, 255, 255, 0.05);
   --border-color: rgba(255, 255, 255, 0.1);
   --text-secondary: rgba(255, 255, 255, 0.6);
+
+  /* Global Background */
+  --bg-image: url('https://images.unsplash.com/photo-1516035069371-29a1b244cc32?q=80&w=2548&auto=format&fit=crop');
+  --bg-overlay: linear-gradient(rgba(10, 10, 10, 0.85), rgba(10, 10, 10, 0.85));
 
   /* Glassmorphism */
   --glass-bg: rgba(255, 255, 255, 0.05);
@@ -28,6 +32,20 @@
   --transition-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
+.app-wrapper.light {
+  --bg-overlay: linear-gradient(rgba(244, 244, 247, 0.7), rgba(244, 244, 247, 0.7));
+  --fg-color: #1a1a1c;
+  --bg-color: #f4f4f7;
+  /* Platinum Grey / Smoke White */
+}
+
+.app-wrapper.dark {
+  --bg-overlay: linear-gradient(rgba(10, 10, 10, 0.88), rgba(10, 10, 10, 0.88));
+  --fg-color: #f0f0f0;
+  --bg-color: #0a0a0a;
+  /* Deep Charcoal */
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -36,12 +54,141 @@
 
 html,
 body {
-  background-color: var(--bg-color);
+  background-image: var(--bg-overlay), var(--bg-image);
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
   color: var(--fg-color);
   font-family: 'Inter', sans-serif;
   line-height: 1.6;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+  transition: background 0.5s ease, color 0.5s ease;
+}
+
+button,
+.btn,
+input[type="submit"] {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(251, 191, 36, 0.5);
+  box-shadow:
+    0 4px 6px rgba(0, 0, 0, 0.1),
+    0 1px 3px rgba(0, 0, 0, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  transform-style: preserve-3d;
+}
+
+/* 3D Bulging Effect on Hover */
+button:hover,
+.btn:hover,
+input[type="submit"]:hover {
+  transform: translateY(-5px) scale(1.05);
+  box-shadow:
+    0 15px 30px rgba(251, 191, 36, 0.3),
+    0 5px 15px rgba(0, 0, 0, 0.2),
+    inset 0 1px 1px rgba(255, 255, 255, 0.2);
+}
+
+/* Reflective Shine Animation */
+button::after,
+.btn::after,
+input[type="submit"]::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -60%;
+  width: 20%;
+  height: 200%;
+  background: linear-gradient(to right,
+      transparent,
+      rgba(255, 255, 255, 0.3),
+      transparent);
+  transform: rotate(30deg);
+  animation: shine 4s infinite;
+}
+
+@keyframes shine {
+  0% {
+    left: -60%;
+  }
+
+  20% {
+    left: 140%;
+  }
+
+  100% {
+    left: 140%;
+  }
+}
+
+button:active,
+.btn:active,
+input[type="submit"]:active {
+  transform: translateY(-1px) scale(0.96);
+  box-shadow:
+    0 2px 5px rgba(0, 0, 0, 0.2),
+    inset 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Glass & Legendary Card Redesign */
+.glass-card,
+.offer-card,
+.category-card,
+.add-form {
+  background: var(--card-bg) !important;
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border) !important;
+  border-radius: 30px !important;
+  padding: 2rem;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-card:hover,
+.offer-card:hover,
+.category-card:hover {
+  transform: translateY(-10px) scale(1.02);
+  border-color: #fbbf24 !important;
+  box-shadow:
+    0 20px 40px rgba(0, 0, 0, 0.3),
+    0 0 20px rgba(251, 191, 36, 0.2);
+}
+
+.app-wrapper.light .glass-card,
+.app-wrapper.light .offer-card,
+.app-wrapper.light .category-card {
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  background: rgba(255, 255, 255, 0.4) !important;
+}
+
+/* Global Text Colors Sync */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+span,
+label,
+strong,
+li {
+  color: var(--fg-color) !important;
+  transition: color 0.5s ease;
+}
+
+.text-secondary {
+  color: var(--text-secondary) !important;
+}
+
+.app-wrapper.light .text-secondary {
+  color: rgba(26, 26, 28, 0.7) !important;
 }
 
 h1,

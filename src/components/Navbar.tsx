@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useTheme } from '@/components/ThemeProvider';
 
 export default function Navbar() {
-  const { theme, toggleTheme } = useTheme();
+  const { theme, toggleTheme, brightness, setBrightness } = useTheme();
 
   return (
     <nav className="navbar">
@@ -43,7 +43,9 @@ export default function Navbar() {
           color: ${theme === 'dark' ? 'white' : '#333'};
           font-weight: 600;
           font-size: 0.9rem;
-          transition: color 0.2s;
+          padding: 8px 15px;
+          border-radius: 12px;
+          border: 1px solid transparent;
         }
 
         @media (max-width: 480px) {
@@ -68,45 +70,60 @@ export default function Navbar() {
 
         .order-btn {
           background: #fbbf24;
-          color: white;
+          color: #000;
           padding: 8px 18px;
           border-radius: 20px;
-          font-weight: 700;
+          font-weight: 800;
           font-size: 0.9rem;
-          transition: transform 0.2s;
           text-decoration: none;
           white-space: nowrap;
         }
 
-        .order-btn:hover {
-          transform: translateY(-2px);
-          box-shadow: 0 4px 10px rgba(251, 191, 36, 0.3);
-        }
-
         .theme-toggle {
-          background: none;
-          border: none;
+          background: rgba(251, 191, 36, 0.1);
+          border: 1px solid rgba(251, 191, 36, 0.3);
           cursor: pointer;
           display: flex;
           align-items: center;
-          padding: 5px;
+          padding: 8px;
           border-radius: 50%;
-          transition: background 0.2s;
-        }
-
-        .theme-toggle:hover {
-          background: ${theme === 'dark' ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.05)'};
         }
       `}</style>
 
       <Link href="/home" className="logo">MOHAMED</Link>
 
       <div className="nav-links">
-        <Link href="/home" className="nav-link">الرئيسية</Link>
-        <Link href="/photography" className="nav-link">Photographer</Link>
-        <Link href="/orders" className="order-btn">إطلب أوردر</Link>
+        <div className="brightness-control" style={{ display: 'flex', alignItems: 'center', gap: '8px', marginRight: '5px' }}>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <input
+            type="range"
+            min="30"
+            max="100"
+            value={brightness}
+            onChange={(e) => setBrightness(parseInt(e.target.value))}
+            style={{
+              width: '50px',
+              cursor: 'pointer',
+              accentColor: '#fbbf24'
+            }}
+            title="Brightness Control"
+          />
+        </div>
+        <Link href="/home" className="btn nav-link">الرئيسية</Link>
+        <Link href="/offers" className="btn nav-link">العروض</Link>
+        <Link href="/orders" className="btn order-btn">إطلب أوردر ✨</Link>
 
-        <button className="theme-toggle" onClick={toggleTheme}>
+        <button className="btn theme-toggle" onClick={toggleTheme} style={{ marginLeft: '5px' }}>
           {theme === 'dark' ? (
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <circle cx="12" cy="12" r="5"></circle>

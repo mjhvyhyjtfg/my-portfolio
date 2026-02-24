@@ -30,24 +30,9 @@ export default function LoginPage() {
           display: flex;
           align-items: center;
           justify-content: center;
-          background-size: cover;
-          background-position: center;
-          background-attachment: fixed;
           font-family: 'Inter', sans-serif;
-          transition: background 0.5s ease, color 0.5s ease;
           position: relative;
-        }
-
-        .login-container.dark {
-          background-image: linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.85)), 
-                            url('https://images.unsplash.com/photo-1516035069371-29a1b244cc32?q=80&w=2548&auto=format&fit=crop');
-          color: white;
-        }
-
-        .login-container.light {
-          background-image: linear-gradient(rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.7)), 
-                            url('https://images.unsplash.com/photo-1516035069371-29a1b244cc32?q=80&w=2548&auto=format&fit=crop');
-          color: #111;
+          color: var(--fg-color);
         }
 
         .theme-toggle {
@@ -75,10 +60,10 @@ export default function LoginPage() {
           width: 100%;
           max-width: 400px;
           padding: 3rem 2rem;
-          background: ${isDarkMode ? 'rgba(255, 255, 255, 0.05)' : 'rgba(0, 0, 0, 0.03)'};
-          backdrop-filter: blur(15px);
-          -webkit-backdrop-filter: blur(15px);
-          border: 1.5px solid #fbbf24;
+          background: var(--card-bg);
+          backdrop-filter: blur(20px);
+          -webkit-backdrop-filter: blur(20px);
+          border: 1px solid #fbbf24;
           border-radius: 40px;
           display: flex;
           flex-direction: column;
@@ -171,7 +156,6 @@ export default function LoginPage() {
           font-weight: 700;
           font-size: 1.1rem;
           cursor: pointer;
-          transition: all 0.3s;
           text-transform: lowercase;
           margin-bottom: 1rem;
         }
@@ -179,8 +163,6 @@ export default function LoginPage() {
         .login-button:hover {
           background: ${isDarkMode ? '#fbbf24' : 'white'};
           color: ${isDarkMode ? 'white' : '#fbbf24'};
-          transform: translateY(-2px);
-          box-shadow: 0 4px 15px rgba(251, 191, 36, 0.3);
         }
 
         .contact-info {
@@ -268,7 +250,7 @@ export default function LoginPage() {
             <input type="checkbox" id="remember" />
           </div>
 
-          <button type="submit" className="login-button">login</button>
+          <button type="submit" className="btn login-button">login and explore</button>
         </form>
 
         <div className="contact-info">

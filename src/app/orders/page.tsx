@@ -38,7 +38,7 @@ export default function OrdersPage() {
           padding: 2.5rem 1.5rem;
           border-radius: 30px;
           border: 1.5px solid #fbbf24;
-          background: ${theme === 'dark' ? 'rgba(255, 255, 255, 0.05)' : 'rgba(0, 0, 0, 0.02)'};
+          background: var(--card-bg);
           backdrop-filter: blur(15px);
           transition: all 0.5s ease;
         }
@@ -75,16 +75,16 @@ export default function OrdersPage() {
           display: block;
           margin-bottom: 8px;
           font-weight: 600;
-          color: ${theme === 'dark' ? 'white' : '#333'};
+          color: var(--fg-color);
         }
 
         input, select, textarea {
           width: 100%;
           padding: 12px 20px;
           border-radius: 15px;
-          border: 1px solid ${theme === 'dark' ? 'rgba(255,255,255,0.1)' : '#ddd'};
-          background: ${theme === 'dark' ? 'rgba(255,255,255,0.05)' : 'white'};
-          color: ${theme === 'dark' ? 'white' : '#111'};
+          border: 1px solid var(--border-color);
+          background: var(--glass-bg);
+          color: var(--fg-color);
           font-size: 1rem;
           outline: none;
         }
@@ -103,7 +103,6 @@ export default function OrdersPage() {
           font-weight: 700;
           font-size: 1.1rem;
           cursor: pointer;
-          transition: all 0.3s;
           margin-top: 1rem;
           display: flex;
           justify-content: center;
@@ -111,7 +110,6 @@ export default function OrdersPage() {
         }
 
         .submit-btn:hover {
-          transform: translateY(-2px);
           box-shadow: 0 4px 15px rgba(251, 191, 36, 0.4);
         }
 
@@ -187,10 +185,10 @@ export default function OrdersPage() {
 
           <button
             type="submit"
-            className="submit-btn"
+            className="btn submit-btn"
             disabled={status === 'loading'}
           >
-            {status === 'loading' ? 'جاري الإرسال...' : 'إرسال الطلب'}
+            {status === 'loading' ? 'جاري الإرسال...' : 'إرسال الطلب الآن ✨'}
           </button>
 
           {status === 'success' && (
